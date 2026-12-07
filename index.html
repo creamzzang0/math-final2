@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1-2 기말 수학 정리</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<style>
+/* VOICE everyday study: a pocket review book to read the night before and in the hallway
+   IDEA a math 요점정리 notebook: grid paper, highlighted formulas, red-pen exam points
+   PICTURE spinning regular solids, hand-drawn rotation figures, nets, a live histogram
+   COLOUR white paper, cobalt ink #2348d8, highlighter yellow, red pen #e5483a
+   TYPE Do Hyeon titles + Noto Sans KR text
+   LAYOUT cobalt title band with a big icosahedron; each unit = band heading, card grid, problems; phone = one column */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121419);--ink:light-dark(#17191f,#eceef3);--sub:light-dark(#5b6170,#a3a9b8);--line:light-dark(#e1e5ee,#2b2f3a);--card:light-dark(#f4f6fc,#1a1d25);--blue:light-dark(#2348d8,#8aa2ff);--bsoft:light-dark(#e7edff,#1d2545);--hi:light-dark(#fff09a,#4b4316);--red:light-dark(#e5483a,#ff8073)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+h1,h2,h3{font-family:"Do Hyeon","Noto Sans KR",sans-serif;font-weight:400;line-height:1.1;margin:0;letter-spacing:-.01em}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(16px,4vw)}
+.hl{background:linear-gradient(transparent 45%,var(--hi) 45%);font-weight:700;padding:0 2px}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.78em;line-height:1.15;margin:0 2px}.fr i{font-style:normal;padding:0 2px}.fr i:first-child{border-bottom:1.5px solid currentColor}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--blue);color:#fff;background-image:linear-gradient(rgba(255,255,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.09) 1px,transparent 1px);background-size:22px 22px}
+:root{--onb:light-dark(#fff,#0d1230)}
+.hero{color:var(--onb)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:center;padding-block:clamp(26px,5vw,56px)}
+.hero h1{font-size:clamp(38px,6vw,60px)}
+.hero p{margin:14px 0 0;font-size:17px;max-width:34em;opacity:.92}
+.hero .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.hero .tags span{border:1.5px solid currentColor;border-radius:99px;padding:3px 12px;font-size:14px;font-weight:500}
+.hero svg{width:100%;max-width:300px;aspect-ratio:1;justify-self:center;color:var(--onb);cursor:pointer}
+@media(max-width:600px){.hero .wrap{grid-template-columns:1fr 120px}.hero p{font-size:15px}.hero .tags{grid-column:1/-1}}
+nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.toc .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:8px;scrollbar-width:none}
+nav.toc a{flex:none;text-decoration:none;color:var(--ink);font-weight:700;font-size:14px;padding:8px 14px;border-radius:99px;background:var(--card);min-height:40px;display:flex;align-items:center}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--blue);color:var(--onb);outline:none}
+</style>
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <h1>1-2 기말 수학<br>한 권 정리</h1>
+      <p>원과 부채꼴, 정다면체부터 통계까지. 개념 → 공식 → 그림 → 실전 문제 순서로, 시험 직전에 훑어보기 좋게 핵심만 담았어요.</p>
+      <div class="tags"><span>원·부채꼴</span><span>정다면체</span><span>회전체</span><span>겉넓이·부피</span><span>대푯값</span><span>자료의 정리</span></div>
+    </div>
+    <svg class="poly" data-s="icosa" data-big="1" viewBox="-1.25 -1.25 2.5 2.5" aria-label="돌아가는 정이십면체"></svg>
+  </div>
+</header>
+<nav class="toc"><div class="wrap">
+  <a href="#circle">원·부채꼴</a><a href="#solid">정다면체</a><a href="#rot">회전체</a><a href="#area">겉넓이·부피</a><a href="#rep">대푯값</a><a href="#data">자료의 정리</a><a href="#sum">1분 요약</a>
+</div></nav>
+
+<style>
+.unit{padding-block:clamp(26px,4vw,48px);border-bottom:1px solid var(--line)}
+.uh{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.uh h2{font-size:clamp(32px,4.6vw,44px);color:var(--blue)}
+.uh span{color:var(--sub);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}
+.card{background:var(--card);border-radius:14px;padding:18px;border:1px solid var(--line)}
+.card h3{font-size:23px;margin-bottom:10px}
+.card p{margin:6px 0}
+.card ul,.card ol{margin:6px 0;padding-left:1.2em}.card li{margin:3px 0}
+.wide{grid-column:1/-1}
+.f{background:var(--bg);border:2px solid var(--blue);border-radius:10px;padding:10px 14px;margin:10px 0;font-weight:700;font-size:17px}
+.f b{color:var(--blue)}
+.f small{display:block;font-weight:400;font-size:14px;color:var(--sub)}
+.pt{border-left:4px solid var(--red);padding:4px 0 4px 12px;margin:10px 0;font-size:15px}
+.pt::before{content:"시험 포인트";display:block;color:var(--red);font-weight:900;font-size:13px}
+.note{color:var(--sub);font-size:14px}
+figure{margin:8px 0 0}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:14px;color:var(--sub);margin-top:4px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:8px 8px;text-align:center;white-space:nowrap}
+th{background:var(--bsoft);font-weight:700}
+td:first-child,th:first-child{text-align:start}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 5px}.card{padding:14px}}
+svg text{font-family:"Noto Sans KR",sans-serif;fill:var(--ink)}
+.s1{stroke:var(--ink);stroke-width:2;fill:none}
+.s2{stroke:var(--ink);stroke-width:1.5;fill:none;stroke-dasharray:4 4}
+.ax{stroke:var(--red);stroke-width:1.5;stroke-dasharray:6 4}
+.fb{fill:var(--bsoft);stroke:var(--blue);stroke-width:2}
+</style>
+
+<!-- ============ 원과 부채꼴 ============ -->
+<section class="unit" id="circle"><div class="wrap">
+  <div class="uh"><h2>원과 부채꼴</h2><span>각도가 나왔나, 호가 나왔나? 그것만 보면 돼요</span></div>
+<style>
+.pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:700px){.pick{grid-template-columns:1fr}}
+.pick .card{border-top:6px solid var(--blue)}
+.pick .card.r{border-top-color:var(--red)}
+.pick .q2{font-size:15px;font-weight:900;color:var(--sub);margin-bottom:2px}
+.sec svg{width:100%;max-width:280px;display:block;margin:0 auto}
+.arc{stroke:var(--red);stroke-width:5;fill:none;stroke-linecap:round}
+</style>
+  <div class="grid" style="margin-bottom:14px">
+    <div class="card">
+      <h3>원 (반지름 r)</h3>
+      <div class="f">둘레 = <b>2πr</b><br>넓이 = <b>πr²</b></div>
+      <div class="pt"><b>지름</b>이 주어지면 반으로 나눠서 반지름부터! 지름 10 → r = 5 → 넓이 25π (100π 아님)</div>
+    </div>
+    <div class="card sec">
+      <h3>부채꼴 부분 이름</h3>
+      <svg viewBox="0 0 220 140" role="img" aria-label="반지름 r, 중심각 x도, 호의 길이 l인 부채꼴">
+        <path class="fb" d="M110 130 L27.7 82.5 A95 95 0 0 1 192.3 82.5 Z"/>
+        <path class="arc" d="M27.7 82.5 A95 95 0 0 1 192.3 82.5"/>
+        <path class="s1" d="M96 122 A16 16 0 0 1 124 122" style="stroke-width:1.5"/>
+        <text x="110" y="113" text-anchor="middle" font-size="14" font-weight="700">x°</text>
+        <text x="58" y="118" font-size="15" font-weight="700">r</text><text x="152" y="118" font-size="15" font-weight="700">r</text>
+        <text x="110" y="28" text-anchor="middle" font-size="15" font-weight="700" style="fill:var(--red)">호 l</text>
+      </svg>
+      <p class="note" style="text-align:center">빨간 곡선 = 호, 두 반지름 사이 각 = 중심각</p>
+    </div>
+  </div>
+
+  <div class="pick">
+    <div class="card">
+      <div class="q2">문제에 <b>중심각 x°</b>가 나왔다 →</div>
+      <h3>각도 공식 (원 × 비율)</h3>
+      <div class="f">호의 길이 l = 2πr × <span class="fr"><i>x</i><i>360</i></span></div>
+      <div class="f">넓이 S = πr² × <span class="fr"><i>x</i><i>360</i></span></div>
+      <p class="note">원 전체(360°) 중 x°만큼만 가져온다고 생각하기. 예) 90°면 원의 ¼</p>
+    </div>
+    <div class="card r">
+      <div class="q2">문제에 <b>호의 길이 l</b>이 나왔다 (각도 없음) →</div>
+      <h3>호 공식 (삼각형처럼)</h3>
+      <div class="f">넓이 S = <span class="fr"><i>1</i><i>2</i></span> × r × l</div>
+      <p class="note">삼각형 넓이 ½ × 밑변 × 높이에서 밑변 → 호, 높이 → 반지름이라고 외우기</p>
+      <div class="pt">각도가 없을 때 굳이 각도부터 구하지 말고 바로 ½rl!</div>
+    </div>
+  </div>
+
+  <div class="grid" style="margin-top:14px">
+    <div class="card">
+      <h3>거꾸로 구하기</h3>
+      <ul>
+        <li>호 → 중심각: 2πr × <span class="fr"><i>x</i><i>360</i></span> = l 에서 x 구하기</li>
+        <li>넓이 → 중심각: πr² × <span class="fr"><i>x</i><i>360</i></span> = S 에서 x 구하기</li>
+        <li>넓이·호 → 반지름: <span class="fr"><i>1</i><i>2</i></span>rl = S 에서 r 구하기</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>자주 틀리는 3가지</h3>
+      <ul>
+        <li>부채꼴의 <b>둘레</b> = 호 + <span class="hl">반지름 2개</span> (2r + l). 호만 쓰면 틀려요.</li>
+        <li>한 원에서 중심각에 <b>정비례</b>: 호의 길이, 넓이 ✓ / <b>현의 길이는 정비례 ✗</b></li>
+        <li>중심각이 같으면 호의 길이·넓이·현의 길이 모두 같다.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<!-- ============ 정다면체 ============ -->
+<section class="unit" id="solid"><div class="wrap">
+  <div class="uh"><h2>정다면체</h2><span>딱 5개뿐인 이유까지</span></div>
+
+<style>
+.solids{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(132px,1fr);gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;margin-bottom:14px}
+.sol{scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center;color:var(--blue)}
+.sol svg{width:100%;max-width:130px;aspect-ratio:1;cursor:pointer}
+.sol b{display:block;color:var(--ink);font-size:16px}
+.sol small{color:var(--sub);font-size:13px}
+.bars div{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.6em;gap:8px;align-items:center;font-size:14px;margin:5px 0}
+.bars i{display:block;height:16px;border-radius:4px;background:var(--blue)}
+.bars .no i{background:var(--red);opacity:.55}
+.bars .no{color:var(--sub)}
+.bars span:last-child{text-align:right;font-weight:700;white-space:nowrap}
+</style>
+  <div class="solids">
+    <div class="sol"><svg class="poly" data-s="tetra" viewBox="-1.25 -1.25 2.5 2.5"></svg><b>정사면체</b><small>정삼각형 · 3개씩</small></div>
+    <div class="sol"><svg class="poly" data-s="cube" viewBox="-1.25 -1.25 2.5 2.5"></svg><b>정육면체</b><small>정사각형 · 3개씩</small></div>
+    <div class="sol"><svg class="poly" data-s="octa" viewBox="-1.25 -1.25 2.5 2.5"></svg><b>정팔면체</b><small>정삼각형 · 4개씩</small></div>
+    <div class="sol"><svg class="poly" data-s="dodeca" viewBox="-1.25 -1.25 2.5 2.5"></svg><b>정십이면체</b><small>정오각형 · 3개씩</small></div>
+    <div class="sol"><svg class="poly" data-s="icosa" viewBox="-1.25 -1.25 2.5 2.5"></svg><b>정이십면체</b><small>정삼각형 · 5개씩</small></div>
+  </div>
+  <p class="note" style="margin:-6px 0 14px">그림을 누르면 멈추고, 다시 누르면 돌아가요. 점선은 뒤쪽 모서리.</p>
+
+  <div class="grid">
+    <div class="card">
+      <h3>정다면체의 뜻</h3>
+      <p>다음 <b>두 조건을 모두</b> 만족하는 다면체</p>
+      <div class="f">① 모든 면이 서로 합동인 정다각형<br>② 각 꼭짓점에 모인 면의 개수가 같다</div>
+      <div class="pt">둘 중 하나만 만족하면 정다면체 아님! 정다면체는 <b>딱 5가지</b>뿐.</div>
+      <p class="note">다면체 = 다각형인 면으로만 둘러싸인 입체도형 (원기둥·구는 다면체 아님)</p>
+    </div>
+    <div class="card">
+      <h3>왜 5가지뿐일까?</h3>
+      <p>한 꼭짓점에 면이 <b>3개 이상</b> 모여야 하고, 모인 각의 합이 <span class="hl">360°보다 작아야</span> 입체가 돼요.</p>
+      <div class="bars" id="bars"></div>
+      <p class="note">파란 막대만 가능 → 정삼각형 3가지, 정사각형 1가지, 정오각형 1가지 = 5가지</p>
+    </div>
+
+    <div class="card wide">
+      <h3>정다면체 표 (이거 통째로 외우기)</h3>
+      <div class="scroll"><table>
+        <thead><tr><th>이름</th><th>면 모양</th><th>한 꼭짓점에<br>모인 면</th><th>면 (F)</th><th>꼭짓점 (V)</th><th>모서리 (E)</th></tr></thead>
+        <tbody>
+          <tr><td>정사면체</td><td>정삼각형</td><td>3</td><td>4</td><td>4</td><td>6</td></tr>
+          <tr><td>정육면체</td><td>정사각형</td><td>3</td><td>6</td><td>8</td><td>12</td></tr>
+          <tr><td>정팔면체</td><td>정삼각형</td><td>4</td><td>8</td><td>6</td><td>12</td></tr>
+          <tr><td>정십이면체</td><td>정오각형</td><td>3</td><td>12</td><td>20</td><td>30</td></tr>
+          <tr><td>정이십면체</td><td>정삼각형</td><td>5</td><td>20</td><td>12</td><td>30</td></tr>
+        </tbody>
+      </table></div>
+      <div class="pt">짝꿍 외우기: 정육면체 ↔ 정팔면체 (면·꼭짓점 수가 서로 바뀜), 정십이면체 ↔ 정이십면체. 짝끼리 모서리 수는 같아요 (12, 30).</div>
+    </div>
+
+    <div class="card">
+      <h3>개수 구하는 공식</h3>
+      <div class="f">모서리 수 = <span class="fr"><i>면의 수 × 한 면의 변의 수</i><i>2</i></span><small>모서리 하나를 면 2개가 나눠 가지니까 ÷2</small></div>
+      <div class="f">꼭짓점 수 = <span class="fr"><i>면의 수 × 한 면의 꼭짓점 수</i><i>한 꼭짓점에 모인 면의 수</i></span></div>
+      <div class="f">오일러 공식 &nbsp;<b>V − E + F = 2</b><small>모든 (볼록) 다면체에서 성립. 예) 정육면체 8 − 12 + 6 = 2</small></div>
+      <p class="note">예) 정이십면체 모서리 = 20 × 3 ÷ 2 = 30, 꼭짓점 = 20 × 3 ÷ 5 = 12</p>
+    </div>
+    <div class="card">
+      <h3>전개도 · 면의 중심 잇기</h3>
+      <figure>
+        <svg viewBox="0 0 300 150" role="img" aria-label="정육면체 전개도와 정사면체 전개도">
+          <g class="fb">
+            <rect x="40" y="10" width="32" height="32"/><rect x="8" y="42" width="32" height="32"/><rect x="40" y="42" width="32" height="32"/><rect x="72" y="42" width="32" height="32"/><rect x="104" y="42" width="32" height="32"/><rect x="40" y="74" width="32" height="32"/>
+          </g>
+          <text x="72" y="132" text-anchor="middle" font-size="13">정육면체 전개도 (11가지 중 하나)</text>
+          <g class="fb"><path d="M150 110 L180 58 L210 110 Z"/><path d="M210 110 L240 58 L270 110 Z"/><path d="M180 58 L210 6 L240 58 Z"/><path d="M180 58 L240 58 L210 110 Z"/></g><text x="210" y="132" text-anchor="middle" font-size="13">정사면체 전개도</text>
+        </svg>
+      </figure>
+      <ul>
+        <li>전개도를 접었을 때 <b>겹치는 점·모서리</b> 찾는 문제 자주 나와요.</li>
+        <li>정육면체 각 면의 중심을 이으면 → <span class="hl">정팔면체</span></li>
+        <li>정팔면체 각 면의 중심을 이으면 → <span class="hl">정육면체</span></li>
+        <li>정사면체 각 면의 중심을 이으면 → 정사면체</li>
+      </ul>
+    </div>
+    <div class="card wide">
+      <h3>복습: 다면체 개수 (기둥·뿔·뿔대)</h3>
+      <div class="scroll"><table>
+        <thead><tr><th>입체</th><th>면</th><th>꼭짓점</th><th>모서리</th><th>옆면 모양</th></tr></thead>
+        <tbody>
+          <tr><td>n각기둥</td><td>n + 2</td><td>2n</td><td>3n</td><td>직사각형</td></tr>
+          <tr><td>n각뿔</td><td>n + 1</td><td>n + 1</td><td>2n</td><td>삼각형</td></tr>
+          <tr><td>n각뿔대</td><td>n + 2</td><td>2n</td><td>3n</td><td>사다리꼴</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- ============ 회전체 ============ -->
+<section class="unit" id="rot"><div class="wrap">
+  <div class="uh"><h2>회전체</h2><span>돌리면 뭐가 되나, 자르면 뭐가 나오나</span></div>
+<style>
+.rots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.rots .card{padding:10px;text-align:center}
+.rots b{display:block;font-size:16px}
+.rots small{color:var(--sub);font-size:13px}
+@media(max-width:760px){.rots{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cut{display:grid;grid-template-columns:5.5em repeat(2,minmax(0,1fr));gap:6px 10px;align-items:center;font-size:14px}
+.cut svg{width:56px;height:40px;display:block;margin:auto}
+.cut .h{font-weight:700;text-align:center;font-size:13px;color:var(--sub)}
+.cut div{text-align:center}
+.cut div:nth-child(3n+1){text-align:start;font-weight:700}
+</style>
+  <div class="rots" id="rots"></div>
+
+  <div class="grid">
+    <div class="card">
+      <h3>용어</h3>
+      <ul>
+        <li><b>회전체</b>: 평면도형을 한 직선을 축으로 <b>1회전</b>시켜 만든 입체</li>
+        <li><b>회전축</b>: 축이 되는 직선 (그림의 빨간 점선)</li>
+        <li><b>모선</b>: 회전하면서 <span class="hl">옆면을 만드는 선분</span></li>
+        <li><b>원뿔대</b>: 원뿔을 밑면에 평행한 평면으로 잘라 생긴 두 입체 중 원뿔이 아닌 쪽</li>
+      </ul>
+      <div class="pt">구는 모선이 없고, <b>전개도를 그릴 수 없어요.</b></div>
+    </div>
+    <div class="card">
+      <h3>잘랐을 때 단면</h3>
+      <div class="cut" id="cut"></div>
+      <div class="f">축에 <b>수직</b>으로 자르면 → 항상 <b>원</b><small>축을 <b>포함</b>해서 자르면 → 축에 대해 <b>선대칭</b>, 모두 합동</small></div>
+      <div class="pt">구는 어느 방향으로 잘라도 원! 중심을 지나게 자를 때 단면이 가장 커요 (넓이 πr²).</div>
+    </div>
+    <div class="card">
+      <h3>원기둥의 전개도</h3>
+      <figure>
+        <svg viewBox="0 0 240 205" role="img" aria-label="원기둥 전개도">
+          <circle class="fb" cx="80" cy="30" r="24"/><circle class="fb" cx="80" cy="175" r="24"/>
+          <rect class="fb" x="30" y="54" width="160" height="97"/>
+          <line class="s1" x1="80" y1="30" x2="104" y2="30" style="stroke-width:1.5"/><text x="90" y="25" font-size="13" text-anchor="middle">r</text>
+          <text x="110" y="108" font-size="16" text-anchor="middle" font-weight="700">2πr</text>
+          <text x="110" y="126" font-size="12" text-anchor="middle">(밑면 둘레)</text>
+          <text x="200" y="107" font-size="16" font-weight="700">h</text>
+        </svg>
+      </figure>
+      <div class="f">옆면 = 직사각형<small>가로 = 밑면의 둘레 2πr, 세로 = 높이 h</small></div>
+    </div>
+    <div class="card">
+      <h3>원뿔의 전개도</h3>
+      <figure>
+        <svg viewBox="0 0 230 225" role="img" aria-label="원뿔 전개도">
+          <path class="fb" d="M115 12 L219.6 46 A110 110 0 0 1 10.4 46 Z"/>
+          <circle class="fb" cx="115" cy="166" r="44"/>
+          <line class="s1" x1="115" y1="166" x2="159" y2="166" style="stroke-width:1.5"/><text x="137" y="160" font-size="13" text-anchor="middle">r</text>
+          <text x="52" y="38" font-size="16" font-weight="700">l</text>
+          <text x="115" y="58" font-size="13" text-anchor="middle">중심각 x°</text>
+          <path d="M100 32 A20 20 0 0 0 130 32" class="s1" style="stroke-width:1.2"/>
+        </svg>
+      </figure>
+      <div class="f">옆면 = 부채꼴<small>반지름 = 모선 l, 호의 길이 = 밑면 둘레 2πr</small></div>
+      <div class="f">중심각: <b>2πl × <span class="fr"><i>x</i><i>360</i></span> = 2πr</b><small>→ x = 360 × r ÷ l</small></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- ============ 겉넓이·부피 ============ -->
+<section class="unit" id="area"><div class="wrap">
+  <div class="uh"><h2>입체도형의 겉넓이와 부피</h2><span>공식 6줄이면 끝</span></div>
+<style>
+.big3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:14px}
+@media(max-width:860px){.big3{grid-template-columns:1fr}}
+.big3 .card{border-top:6px solid var(--blue)}
+.big3 svg{width:100%;max-width:220px;height:auto;display:block;margin:0 auto 6px}
+</style>
+  <div class="big3">
+    <div class="card">
+      <h3>기둥</h3>
+      <svg viewBox="0 0 220 130" aria-label="원기둥"><path class="fb" d="M70 25 V105 A40 10 0 0 0 150 105 V25"/><ellipse class="fb" cx="110" cy="25" rx="40" ry="10"/><path class="s2" d="M70 105 A40 10 0 0 1 150 105"/><line class="s1" x1="110" y1="25" x2="150" y2="25" style="stroke-width:1.2"/><text x="128" y="20" font-size="13">r</text><text x="158" y="70" font-size="14" font-weight="700">h</text></svg>
+      <div class="f">겉넓이 = 밑넓이 × 2 + 옆넓이<small>옆넓이 = 밑면 둘레 × 높이</small></div>
+      <div class="f">부피 = 밑넓이 × 높이</div>
+      <div class="f"><b>원기둥</b><br>S = 2πr² + 2πrh<br>V = πr²h</div>
+    </div>
+    <div class="card">
+      <h3>뿔</h3>
+      <svg viewBox="0 0 220 130" aria-label="원뿔"><path class="fb" d="M110 12 L70 105 A40 10 0 0 0 150 105 Z"/><path class="s2" d="M70 105 A40 10 0 0 1 150 105"/><line class="s2" x1="110" y1="12" x2="110" y2="105"/><line class="s1" x1="110" y1="105" x2="150" y2="105" style="stroke-width:1.2"/><text x="126" y="122" font-size="13">r</text><text x="96" y="70" font-size="14" font-weight="700">h</text><text x="138" y="56" font-size="14" font-weight="700">l</text></svg>
+      <div class="f">겉넓이 = 밑넓이 + 옆넓이</div>
+      <div class="f">부피 = <span class="fr"><i>1</i><i>3</i></span> × 밑넓이 × 높이<small>같은 밑면·높이 기둥의 1/3</small></div>
+      <div class="f"><b>원뿔</b> (모선 l)<br>S = πr² + πrl<br>V = <span class="fr"><i>1</i><i>3</i></span>πr²h</div>
+    </div>
+    <div class="card">
+      <h3>구</h3>
+      <svg viewBox="0 0 220 130" aria-label="구"><circle class="fb" cx="110" cy="65" r="50"/><path class="s1" d="M60 65 A50 13 0 0 0 160 65" style="stroke-width:1.5"/><path class="s2" d="M60 65 A50 13 0 0 1 160 65"/><line class="s1" x1="110" y1="65" x2="160" y2="65" style="stroke-width:1.2"/><text x="130" y="60" font-size="13">r</text></svg>
+      <div class="f">겉넓이 S = 4πr²</div>
+      <div class="f">부피 V = <span class="fr"><i>4</i><i>3</i></span>πr³</div>
+      <div class="f"><b>반구</b><br>S = 2πr² + πr² = 3πr²<br>V = <span class="fr"><i>2</i><i>3</i></span>πr³<small>반구 겉넓이에 단면(원) πr² 꼭 더하기!</small></div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h3>원뿔 옆넓이 = πrl 인 이유</h3>
+      <p>옆면 부채꼴: 반지름 l, 호의 길이 2πr</p>
+      <div class="f">부채꼴 넓이 = <span class="fr"><i>1</i><i>2</i></span> × 반지름 × 호의 길이 = <span class="fr"><i>1</i><i>2</i></span> × l × 2πr = <b>πrl</b></div>
+      <p class="note">부채꼴 복습: 호의 길이 = 2πr × <span class="fr"><i>x</i><i>360</i></span>, 넓이 = πr² × <span class="fr"><i>x</i><i>360</i></span></p>
+      <div class="pt">원뿔에서 <b>높이 h</b>는 부피에, <b>모선 l</b>은 겉넓이에 써요. 헷갈리지 않기!</div>
+    </div>
+    <div class="card">
+      <h3>뿔대 (원뿔대)</h3>
+      <div class="f">겉넓이 = 두 밑넓이의 합 + 옆넓이<small>옆넓이 = 큰 원뿔 옆넓이 − 작은 원뿔 옆넓이</small></div>
+      <div class="f">부피 = 큰 뿔 부피 − 작은 뿔 부피</div>
+      <p class="note">잘라 낸 작은 뿔을 다시 붙여서 "큰 뿔"을 만든 다음 빼면 돼요.</p>
+    </div>
+    <div class="card">
+      <h3>원뿔 : 구 : 원기둥 = 1 : 2 : 3</h3>
+      <figure>
+        <svg viewBox="0 0 300 125" role="img" aria-label="원기둥에 꼭 맞는 원뿔, 구">
+          <rect class="fb" x="200" y="10" width="80" height="80"/>
+          <circle class="fb" cx="140" cy="50" r="40"/>
+          <path class="fb" d="M60 10 L100 90 L20 90 Z"/>
+          <text x="60" y="113" text-anchor="middle" font-size="15" font-weight="700">1</text>
+          <text x="140" y="113" text-anchor="middle" font-size="15" font-weight="700">2</text>
+          <text x="240" y="113" text-anchor="middle" font-size="15" font-weight="700">3</text>
+        </svg>
+        <figcaption>밑면 반지름 r, 높이 2r인 원기둥에 꼭 맞는 원뿔·구의 부피비<br>⅔πr³ : ⁴⁄₃πr³ : 2πr³</figcaption>
+      </figure>
+    </div>
+  </div>
+</div></section>
+
+<!-- ============ 대푯값 ============ -->
+<section class="unit" id="rep"><div class="wrap">
+  <div class="uh"><h2>대푯값</h2><span>자료 전체를 대표하는 값: 평균 · 중앙값 · 최빈값</span></div>
+<style>
+.line{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.line span{min-width:36px;height:36px;display:grid;place-items:center;border-radius:8px;background:var(--bg);border:1.5px solid var(--line);font-weight:700}
+.line .m{background:var(--blue);border-color:var(--blue);color:var(--onb)}
+.line .mo{border-color:var(--red);color:var(--red)}
+</style>
+  <div class="grid">
+    <div class="card">
+      <h3>평균</h3>
+      <div class="f">평균 = <span class="fr"><i>변량의 총합</i><i>변량의 개수</i></span></div>
+      <p class="note">거꾸로: 총합 = 평균 × 개수 (모르는 변량 x 구할 때 핵심)</p>
+      <div class="pt">극단적인 값(매우 크거나 작은 값)이 있으면 평균은 대푯값으로 <b>부적절</b> → 중앙값 사용</div>
+    </div>
+    <div class="card">
+      <h3>중앙값</h3>
+      <p>변량을 <b>작은 값부터 크기순</b>으로 나열했을 때 한가운데 값</p>
+      <div class="f">n이 홀수 → <span class="fr"><i>n + 1</i><i>2</i></span>번째 값<br>n이 짝수 → <span class="fr"><i>n</i><i>2</i></span>번째와 (<span class="fr"><i>n</i><i>2</i></span> + 1)번째 값의 평균</div>
+      <div class="line"><span>2</span><span>4</span><span class="m">5</span><span class="m">7</span><span>7</span><span>11</span></div>
+      <p class="note">6개(짝수) → 3번째, 4번째의 평균 = (5 + 7) ÷ 2 = 6</p>
+      <div class="pt">순서대로 <b>정렬부터</b>! 정렬 안 하고 가운데 고르면 틀려요.</div>
+    </div>
+    <div class="card">
+      <h3>최빈값</h3>
+      <p>자료에서 <b>가장 많이</b> 나타나는 값</p>
+      <div class="line"><span>2</span><span>4</span><span>5</span><span class="mo">7</span><span class="mo">7</span><span>11</span></div>
+      <ul>
+        <li>최빈값은 <span class="hl">2개 이상일 수도</span> 있어요.</li>
+        <li>모든 값의 도수가 같으면 최빈값은 <b>없음</b>.</li>
+        <li>좋아하는 색, 혈액형처럼 <b>숫자가 아닌 자료</b>에도 쓸 수 있어요.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<!-- ============ 자료의 정리 ============ -->
+<section class="unit" id="data"><div class="wrap">
+  <div class="uh"><h2>자료의 정리와 해석</h2><span>줄기와 잎 · 도수분포표 · 히스토그램 · 상대도수</span></div>
+<style>
+.sl{font-size:17px;border:0}
+.sl td{border:0;padding:4px 10px;text-align:start;letter-spacing:.35em}
+.sl td:first-child{border-right:2px solid var(--ink);text-align:center;letter-spacing:0;font-weight:700;width:3em}
+.sl th{background:none;border-bottom:2px solid var(--ink);text-align:center}
+.hist{max-width:560px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--sub)}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:5px}
+</style>
+  <div class="grid">
+    <div class="card">
+      <h3>용어 먼저</h3>
+      <ul>
+        <li><b>변량</b>: 자료를 수량으로 나타낸 것</li>
+        <li><b>계급</b>: 변량을 나눈 구간 (예: 60 이상 80 미만)</li>
+        <li><b>계급의 크기</b>: 구간의 너비 (80 − 60 = 20)</li>
+        <li><b>도수</b>: 각 계급에 속하는 자료의 개수</li>
+        <li><b>도수분포표</b>: 계급별 도수를 정리한 표</li>
+      </ul>
+      <div class="pt">"이상 ~ 미만"! 80은 60~80 계급이 아니라 80~100 계급에 들어가요.</div>
+    </div>
+    <div class="card">
+      <h3>줄기와 잎 그림</h3>
+      <table class="sl" aria-label="줄기와 잎 그림 예시">
+        <thead><tr><th>줄기</th><th>잎</th></tr></thead>
+        <tbody><tr><td>1</td><td>2 5 8</td></tr><tr><td>2</td><td>0 3 3 7</td></tr><tr><td>3</td><td>1 4 9</td></tr><tr><td>4</td><td>2 5 8</td></tr></tbody>
+      </table>
+      <p class="note">(1|2는 12)</p>
+      <ul>
+        <li>줄기 = 십의 자리, 잎 = 일의 자리</li>
+        <li>잎은 <b>작은 수부터</b>, 같은 수도 <b>중복해서 모두</b> 적기</li>
+        <li>잎의 총 개수 = 자료의 개수 (여기선 13)</li>
+      </ul>
+    </div>
+
+    <div class="card wide">
+      <h3>도수분포표 → 히스토그램 → 도수분포다각형</h3>
+      <div class="grid" style="gap:18px">
+        <div>
+          <p class="note" style="margin-top:0">예시: 1분 줄넘기 횟수 (25명)</p>
+          <div class="scroll"><table>
+            <thead><tr><th>횟수(회)</th><th>도수(명)</th><th>상대도수</th></tr></thead>
+            <tbody id="ftab"></tbody>
+          </table></div>
+        </div>
+        <div>
+          <figure class="hist"><svg id="hist" viewBox="0 0 400 260" role="img" aria-label="히스토그램과 도수분포다각형"></svg></figure>
+          <div class="legend"><span><i style="background:var(--bsoft);border:1.5px solid var(--blue)"></i>히스토그램</span><span><i style="background:var(--red)"></i>도수분포다각형</span></div>
+        </div>
+      </div>
+      <div class="grid" style="margin-top:12px">
+        <div>
+          <div class="f">히스토그램 직사각형 넓이의 합<br>= <b>계급의 크기 × 도수의 총합</b><small>예) 20 × 25 = 500. 각 직사각형 넓이는 도수에 정비례</small></div>
+        </div>
+        <div>
+          <div class="f">도수분포다각형과 가로축 사이 넓이<br>= 히스토그램 넓이의 합<small>직사각형 윗변 중점을 잇고, 양 끝에 도수 0인 계급을 하나씩 추가</small></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>상대도수</h3>
+      <div class="f">상대도수 = <span class="fr"><i>그 계급의 도수</i><i>도수의 총합</i></span></div>
+      <div class="f">상대도수의 총합 = <b>1</b></div>
+      <div class="f">도수 = 도수의 총합 × 상대도수<br>도수의 총합 = <span class="fr"><i>그 계급의 도수</i><i>상대도수</i></span></div>
+      <div class="pt">도수의 총합이 <b>다른</b> 두 집단 비교는 도수 말고 <b>상대도수</b>로! (백분율 = 상대도수 × 100)</div>
+    </div>
+    <div class="card">
+      <h3>상대도수의 분포를 나타낸 그래프</h3>
+      <ul>
+        <li>가로축 계급, 세로축 <b>상대도수</b>로 그린 히스토그램·도수분포다각형 모양 그래프</li>
+        <li>그래프와 가로축 사이 넓이 = 계급의 크기 × 1 = <b>계급의 크기</b></li>
+        <li>두 집단을 한 그래프에 그리면 비교가 쉬움: 그래프가 <span class="hl">오른쪽으로 치우친 쪽</span>이 변량이 상대적으로 큰 편</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<!-- ============ 실전 문제 ============ -->
+<style>
+.probs{padding-block:clamp(26px,4vw,48px);background:var(--bsoft)}
+.probs h2{font-size:clamp(32px,4.6vw,44px);color:var(--blue)}
+.probs > .wrap > p{margin:8px 0 18px;color:var(--sub)}
+.set{margin-top:22px}
+.set h3{font-size:24px;margin-bottom:10px}
+.q{background:var(--bg);border-radius:12px;padding:14px 16px;border:1px solid var(--line)}
+.q p{margin:0 0 6px}
+.q .n{display:inline-block;background:var(--blue);color:var(--onb);font-weight:900;font-size:13px;border-radius:6px;padding:1px 8px;margin-right:6px}
+details{margin-top:8px}
+summary{cursor:pointer;font-weight:700;color:var(--blue);min-height:36px;display:flex;align-items:center;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"▸";margin-right:6px;transition:transform .15s}
+details[open] summary::before{transform:rotate(90deg)}
+.ans{border-top:1px dashed var(--line);padding-top:8px;font-size:15px}
+.ans b{color:var(--red)}
+.ox p{margin:2px 0;font-size:15px}
+</style>
+<section class="probs" id="probs"><div class="wrap">
+  <h2>단원별 실전 문제</h2>
+  <p>개념을 섞어 쓰는 문제 위주. 먼저 풀고 "정답 보기"를 눌러 확인하세요.</p>
+
+  <div class="set"><h3>원과 부채꼴</h3><div class="grid">
+    <div class="q"><p><span class="n">1</span>반지름 6 cm, 중심각 60°인 부채꼴의 호의 길이, 넓이, 둘레는?</p>
+      <details><summary>정답 보기</summary><div class="ans"><b>호 2π cm, 넓이 6π cm², 둘레 (12 + 2π) cm</b><br>각도가 나왔으니 각도 공식: 12π × 60/360 = 2π, 36π × 60/360 = 6π<br>둘레 = 6 + 6 + 2π</div></details></div>
+    <div class="q"><p><span class="n">2</span>반지름 4 cm, 호의 길이 5π cm인 부채꼴의 넓이는?</p>
+      <details><summary>정답 보기</summary><div class="ans"><b>10π cm²</b><br>호가 나왔으니 ½rl = ½ × 4 × 5π</div></details></div>
+    <div class="q"><p><span class="n">3</span>반지름 9 cm, 호의 길이 6π cm인 부채꼴의 중심각은?</p>
+      <details><summary>정답 보기</summary><div class="ans"><b>120°</b><br>18π × x/360 = 6π → x = 360 × 6/18 = 120</div></details></div>
+    <div class="q"><p><span class="n">4</span>호의 길이 5π cm, 넓이 15π cm²인 부채꼴의 반지름은?</p>
+      <details><summary>정답 보기</summary><div class="ans"><b>6 cm</b><br>½ × r × 5π = 15π → r = 6</div></details></div>
+    <div class="q"><p><span class="n">5</span>한 원에서 중심각 30°인 부채꼴의 넓이가 4 cm²일 때, 중심각 90°인 부채꼴의 넓이는?</p>
+      <details><summary>정답 보기</summary><div class="ans"><b>12 cm²</b><br>넓이는 중심각에 정비례 → 각도 3배 → 넓이 3배</div></details></div>
+    <div class="q"><p><span class="n">6</span>지름이 10 cm인 원의 둘레와 넓이는?</p>
+      <details><summary>정답 보기</summary><div class="ans"><b>둘레 10π cm, 넓이 25π cm²</b><br>반지름 5부터! 2π × 5, π × 5²</div></details></div>
+  </div></div>
+
+  <div class="set"><h3>정다면체</h3><div class="grid">
+    <div class="q"><p><span class="n">1</span>다음 조건을 모두 만족하는 입체도형의 이름과 모서리의 개수는?</p>
+      <p class="note">(가) 모든 면이 합동인 정삼각형<br>(나) 각 꼭짓점에 모인 면의 개수는 4</p>
+      <details><summary>정답 보기</summary><div class="ans"><b>정팔면체, 모서리 12개</b><br>모서리 = 8 × 3 ÷ 2 = 12</div></details></div>
+    <div class="q"><p><span class="n">2</span>정십이면체의 꼭짓점의 개수를 a, 정이십면체의 모서리의 개수를 b라 할 때 a + b는?</p>
+      <details><summary>정답 보기</summary><div class="ans"><b>50</b><br>a = 12 × 5 ÷ 3 = 20, b = 20 × 3 ÷ 2 = 30</div></details></div>
+    <div class="q"><p><span class="n">3</span>옳으면 O, 틀리면 X</p>
+      <div class="ox"><p>① 면이 정육각형인 정다면체가 있다.</p><p>② 면이 정삼각형인 정다면체는 3가지다.</p><p>③ 정육면체 각 면의 중심을 이으면 정팔면체가 된다.</p><p>④ 한 꼭짓점에 모인 면이 3개인 정다면체는 2가지다.</p></div>
+      <details><summary>정답 보기</summary><div class="ans">① <b>X</b> (120° × 3 = 360°라 입체가 안 됨) ② <b>O</b> (정사면체·정팔면체·정이십면체) ③ <b>O</b> ④ <b>X</b> (정사면체·정육면체·정십이면체로 3가지)</div></details></div>
+    <div class="q"><p><span class="n">4</span>면의 개수가 7개인 각뿔의 꼭짓점의 개수를 x, 모서리의 개수를 y라 할 때, x − y + 7의 값은? (오일러 공식 이용)</p>
+      <details><summary>정답 보기</summary><div class="ans"><b>2</b><br>면 7개 → 육각뿔 (n + 1 = 7, n = 6). x = 7, y = 12. 7 − 12 + 7 = 2 (항상 V − E + F = 2)</div></details></div>
+  </div></div>
+
+  <div class="set"><h3>회전체</h3><div class="grid">
+    <div class="q"><p><span class="n">1</span>밑변 3 cm, 높이 4 cm인 직각삼각형을 높이 쪽 변을 축으로 1회전시켰다. 이 회전체를 회전축을 포함하는 평면으로 자른 단면의 넓이는?</p>
+      <details><summary>정답 보기</summary><div class="ans"><b>12 cm²</b><br>원뿔 → 축 포함 단면은 밑변 6, 높이 4인 이등변삼각형. ½ × 6 × 4 = 12</div></details></div>
+    <div class="q"><p><span class="n">2</span>밑면의 반지름 4 cm, 모선의 길이 10 cm인 원뿔의 전개도에서 옆면인 부채꼴의 중심각은?</p>
+      <details><summary>정답 보기</summary><div class="ans"><b>144°</b><br>2π × 10 × x/360 = 2π × 4 → x = 360 × 4/10 = 144</div></details></div>
+    <div class="q"><p><span class="n">3</span>반지름 5 cm인 구를 한 평면으로 자를 때 생기는 단면 중 가장 큰 단면의 넓이는?</p>
+      <details><summary>정답 보기</summary><div class="ans"><b>25π cm²</b><br>구의 중심을 지나게 자를 때 단면이 가장 크다 → π × 5²</div></details></div>
+    <div class="q"><p><span class="n">4</span>옳으면 O, 틀리면 X</p>
+      <div class="ox"><p>① 원뿔대를 회전축에 수직인 평면으로 자르면 단면은 원이다.</p><p>② 원기둥을 회전축을 포함하는 평면으로 자르면 단면은 직사각형이다.</p><p>③ 구의 전개도는 원이다.</p></div>
+      <details><summary>정답 보기</summary><div class="ans">① <b>O</b> ② <b>O</b> ③ <b>X</b> (구는 전개도를 그릴 수 없다)</div></details></div>
+  </div></div>
+
+  <div class="set"><h3>겉넓이와 부피</h3><div class="grid">
+    <div class="q"><p><span class="n">1</span>밑면의 반지름 3 cm, 모선의 길이 5 cm, 높이 4 cm인 원뿔의 겉넓이와 부피는?</p>
+      <details><summary>정답 보기</summary><div class="ans"><b>겉넓이 24π cm², 부피 12π cm³</b><br>S = π·3² + π·3·5 = 9π + 15π<br>V = ⅓ × π·3² × 4 = 12π (모선 말고 높이!)</div></details></div>
+    <div class="q"><p><span class="n">2</span>밑면이 한 변 6 cm인 정사각형, 옆면이 높이 5 cm인 이등변삼각형 4개, 높이 4 cm인 정사각뿔의 겉넓이와 부피는?</p>
+      <details><summary>정답 보기</summary><div class="ans"><b>겉넓이 96 cm², 부피 48 cm³</b><br>S = 36 + 4 × (½ × 6 × 5) = 36 + 60<br>V = ⅓ × 36 × 4 = 48</div></details></div>
+    <div class="q"><p><span class="n">3</span>반지름 6 cm인 반구의 겉넓이와 부피는?</p>
+      <details><summary>정답 보기</summary><div class="ans"><b>겉넓이 108π cm², 부피 144π cm³</b><br>S = ½ × 4π·6² + π·6² = 72π + 36π<br>V = ½ × ⁴⁄₃π·6³ = 144π</div></details></div>
+    <div class="q"><p><span class="n">4</span>두 밑면의 반지름이 3 cm, 6 cm이고 높이가 4 cm인 원뿔대의 부피는? (잘라 낸 작은 원뿔의 높이도 4 cm)</p>
+      <details><summary>정답 보기</summary><div class="ans"><b>84π cm³</b><br>큰 원뿔 (r 6, h 8): ⅓π·36·8 = 96π<br>작은 원뿔 (r 3, h 4): ⅓π·9·4 = 12π → 96π − 12π</div></details></div>
+    <div class="q"><p><span class="n">5</span>밑면의 반지름 3 cm인 원기둥 안에 구가 꼭 맞게 들어 있다. 원기둥의 부피와 구의 부피는?</p>
+      <details><summary>정답 보기</summary><div class="ans"><b>원기둥 54π cm³, 구 36π cm³</b><br>높이 = 지름 6 → π·9·6 = 54π, 구 = ⁴⁄₃π·27 = 36π<br>(같은 원뿔은 18π → 1 : 2 : 3 확인!)</div></details></div>
+    <div class="q"><p><span class="n">6</span>밑면의 반지름 2 cm, 높이 5 cm인 원기둥의 겉넓이는?</p>
+      <details><summary>정답 보기</summary><div class="ans"><b>28π cm²</b><br>2 × π·2² + 2π·2 × 5 = 8π + 20π</div></details></div>
+  </div></div>
+
+  <div class="set"><h3>대푯값</h3><div class="grid">
+    <div class="q"><p><span class="n">1</span>자료 2, 4, 5, 7, 7, 11의 평균, 중앙값, 최빈값은?</p>
+      <details><summary>정답 보기</summary><div class="ans"><b>평균 6, 중앙값 6, 최빈값 7</b><br>합 36 ÷ 6 = 6 / (5 + 7) ÷ 2 = 6 / 7이 2번</div></details></div>
+    <div class="q"><p><span class="n">2</span>네 수 5, 9, x, 10의 평균이 8일 때 x는?</p>
+      <details><summary>정답 보기</summary><div class="ans"><b>x = 8</b><br>총합 = 8 × 4 = 32 → x = 32 − 24</div></details></div>
+    <div class="q"><p><span class="n">3</span>작은 값부터 나열한 2, 5, x, 10, 13, 15의 중앙값이 9일 때 x는?</p>
+      <details><summary>정답 보기</summary><div class="ans"><b>x = 8</b><br>6개 → 3번째, 4번째 평균: (x + 10) ÷ 2 = 9</div></details></div>
+    <div class="q"><p><span class="n">4</span>자료 1, 2, 2, 3, 100에서 평균과 중앙값 중 대푯값으로 더 적절한 것은?</p>
+      <details><summary>정답 보기</summary><div class="ans"><b>중앙값 (2)</b><br>평균 = 108 ÷ 5 = 21.6 → 극단값 100 때문에 대부분의 자료와 동떨어짐</div></details></div>
+  </div></div>
+
+  <div class="set"><h3>자료의 정리와 해석</h3><div class="grid">
+    <div class="q"><p><span class="n">1</span>위의 <b>줄기와 잎 그림</b>(13명)에서 중앙값, 최빈값, 평균을 구하시오.</p>
+      <details><summary>정답 보기</summary><div class="ans"><b>중앙값 27, 최빈값 23, 평균 29</b><br>7번째 값 = 27 / 23이 2번 / 합 377 ÷ 13 = 29</div></details></div>
+    <div class="q"><p><span class="n">2</span>통학 시간 도수분포표 (25명)</p>
+      <div class="scroll"><table><thead><tr><th>시간(분)</th><th>0~10</th><th>10~20</th><th>20~30</th><th>30~40</th><th>40~50</th></tr></thead><tbody><tr><td>도수(명)</td><td>3</td><td>7</td><td>A</td><td>5</td><td>2</td></tr></tbody></table></div>
+      <p style="margin-top:8px">(1) A의 값 (2) 통학 시간이 짧은 쪽에서 9번째 학생의 계급 (3) 30분 이상인 학생은 몇 % (4) 히스토그램 직사각형 넓이의 합 (5) 20~30 계급의 상대도수</p>
+      <details><summary>정답 보기</summary><div class="ans">(1) <b>8</b> (25 − 17)<br>(2) <b>10분 이상 20분 미만</b> (누적 3 → 10)<br>(3) <b>28%</b> (7 ÷ 25 = 0.28)<br>(4) <b>250</b> (10 × 25)<br>(5) <b>0.32</b> (8 ÷ 25)</div></details></div>
+    <div class="q"><p><span class="n">3</span>어떤 계급의 도수가 6, 상대도수가 0.15일 때 도수의 총합은?</p>
+      <details><summary>정답 보기</summary><div class="ans"><b>40</b><br>총합 = 6 ÷ 0.15 = 40</div></details></div>
+    <div class="q"><p><span class="n">4</span>A반 30명 중 9명, B반 25명 중 8명이 '만족'이라고 답했다. 만족한 학생의 비율이 더 높은 반은?</p>
+      <details><summary>정답 보기</summary><div class="ans"><b>B반</b><br>A반 9/30 = 0.3, B반 8/25 = 0.32 → 인원은 A반이 많지만 상대도수는 B반이 큼</div></details></div>
+  </div></div>
+</div></section>
+
+<!-- ============ 1분 요약 ============ -->
+<section class="unit" id="sum"><div class="wrap">
+  <div class="uh"><h2>시험장 들어가기 전 1분 요약</h2></div>
+  <div class="card" style="padding:6px 14px">
+    <div class="scroll"><table class="stack">
+      <thead><tr><th>단원</th><th>이것만은 꼭</th></tr></thead>
+      <tbody>
+        <tr><td>원·부채꼴</td><td style="white-space:normal;text-align:start">원 둘레 2πr, 넓이 πr² · 각도 나오면 × x/360 · 호 나오면 넓이 ½rl · 부채꼴 둘레 = 2r + l</td></tr>
+        <tr><td>정다면체</td><td style="white-space:normal;text-align:start">5개 (사·육·팔·십이·이십) · 모서리 = 면×변÷2 · V − E + F = 2</td></tr>
+        <tr><td>회전체</td><td style="white-space:normal;text-align:start">수직 단면 = 원 · 축 포함 단면 = 선대칭 · 원뿔 옆면 호 = 2πr · 구는 전개도 X</td></tr>
+        <tr><td>기둥</td><td style="white-space:normal;text-align:start">S = 2πr² + 2πrh · V = πr²h</td></tr>
+        <tr><td>뿔</td><td style="white-space:normal;text-align:start">S = πr² + πrl · V = ⅓πr²h (기둥의 ⅓)</td></tr>
+        <tr><td>구</td><td style="white-space:normal;text-align:start">S = 4πr² · V = ⁴⁄₃πr³ · 반구 겉넓이 3πr² · 원뿔:구:원기둥 = 1:2:3</td></tr>
+        <tr><td>대푯값</td><td style="white-space:normal;text-align:start">총합 = 평균 × 개수 · 중앙값은 정렬 먼저 · 극단값 있으면 중앙값</td></tr>
+        <tr><td>자료 정리</td><td style="white-space:normal;text-align:start">이상~미만 · 히스토그램 넓이 = 계급 크기 × 총도수 · 상대도수 = 도수 ÷ 총도수, 합 = 1</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <p class="note" style="margin-top:12px">2022 개정 교육과정 중학교 1학년 2학기 기준. 학교 시험 범위표와 한 번 맞춰 보세요.</p>
+</div></section>
+
+<script>
+{
+/* ---------- polyhedra ---------- */
+const P=(1+Math.sqrt(5))/2;
+const pm=[-1,1];
+const raw={
+  tetra:[[1,1,1],[1,-1,-1],[-1,1,-1],[-1,-1,1]],
+  cube:[],octa:[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]],dodeca:[],icosa:[]
+};
+for(const a of pm)for(const b of pm)for(const c of pm){raw.cube.push([a,b,c]);raw.dodeca.push([a,b,c]);}
+for(const a of pm)for(const b of pm){
+  raw.dodeca.push([0,a/P,b*P],[a/P,b*P,0],[a*P,0,b/P]);
+  raw.icosa.push([0,a,b*P],[a,b*P,0],[a*P,0,b]);
+}
+const sub=(u,v)=>[u[0]-v[0],u[1]-v[1],u[2]-v[2]];
+const dot=(u,v)=>u[0]*v[0]+u[1]*v[1]+u[2]*v[2];
+const cross=(u,v)=>[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];
+const nrm=u=>{const l=Math.hypot(...u);return u.map(x=>x/l)};
+function build(V){
+  const R=Math.max(...V.map(v=>Math.hypot(...v)));V=V.map(v=>v.map(x=>x/R));
+  const faces=[],keys=new Set();
+  for(let i=0;i<V.length;i++)for(let j=i+1;j<V.length;j++)for(let k=j+1;k<V.length;k++){
+    let n=cross(sub(V[j],V[i]),sub(V[k],V[i]));if(Math.hypot(...n)<1e-6)continue;n=nrm(n);
+    let d=dot(n,V[i]);if(d<0){n=n.map(x=>-x);d=-d}
+    if(V.some(v=>dot(n,v)>d+1e-6))continue;
+    const key=n.map(x=>x.toFixed(3)).join();if(keys.has(key))continue;keys.add(key);
+    const idx=V.map((v,q)=>q).filter(q=>Math.abs(dot(n,V[q])-d)<1e-6);
+    const c=[0,1,2].map(a=>idx.reduce((s,q)=>s+V[q][a],0)/idx.length);
+    const u=nrm(sub(V[idx[0]],c)),w=cross(n,u);
+    idx.sort((p,q)=>{const vp=sub(V[p],c),vq=sub(V[q],c);return Math.atan2(dot(w,vp),dot(u,vp))-Math.atan2(dot(w,vq),dot(u,vq))});
+    faces.push({n,idx});
+  }
+  const edges=new Map();
+  faces.forEach((f,fi)=>f.idx.forEach((a,t)=>{const b=f.idx[(t+1)%f.idx.length];const key=a<b?a+'-'+b:b+'-'+a;if(!edges.has(key))edges.set(key,{a,b,f:[]});edges.get(key).f.push(fi)}));
+  return{V,faces,edges:[...edges.values()]};
+}
+const models={};for(const k in raw)models[k]=build(raw[k]);
+const L=nrm([-.45,.6,.75]);
+function rot(v,t,tilt){const c=Math.cos(t),s=Math.sin(t);const x=v[0]*c+v[2]*s,z=-v[0]*s+v[2]*c,y=v[1];const ct=Math.cos(tilt),st=Math.sin(tilt);return[x,y*ct-z*st,y*st+z*ct]}
+function draw(svg,t){
+  const m=models[svg.dataset.s];const big=svg.dataset.big;const tilt=.42;
+  const V=m.V.map(v=>rot(v,t,tilt));const N=m.faces.map(f=>rot(f.n,t,tilt));
+  const p=v=>(v[0]).toFixed(3)+','+(-v[1]).toFixed(3);
+  const sw=big?.03:.035;
+  let back='',front='',fl='';
+  m.edges.forEach(e=>{const vis=e.f.some(fi=>N[fi][2]>1e-4);const s=`<line x1="${V[e.a][0].toFixed(3)}" y1="${(-V[e.a][1]).toFixed(3)}" x2="${V[e.b][0].toFixed(3)}" y2="${(-V[e.b][1]).toFixed(3)}"`;
+    if(vis)front+=s+'/>';else back+=s+'/>'});
+  m.faces.forEach((f,fi)=>{if(N[fi][2]<=1e-4)return;const b=Math.max(0,dot(N[fi],L));fl+=`<polygon points="${f.idx.map(q=>p(V[q])).join(' ')}" fill-opacity="${(big?.06:.1)+b*(big?.28:.4)}"/>`});
+  svg.innerHTML=`<g stroke="currentColor" stroke-width="${sw*.6}" stroke-dasharray=".07 .06" opacity=".55" fill="none">${back}</g><g fill="currentColor" stroke="none">${fl}</g><g stroke="currentColor" stroke-width="${sw}" stroke-linejoin="round" stroke-linecap="round">${front}</g>`;
+}
+const polys=[...document.querySelectorAll('svg.poly')];
+const st=polys.map((s,i)=>({s,t:.5+i*.7,on:true}));
+st.forEach(o=>{draw(o.s,o.t);o.s.addEventListener('click',()=>{o.on=!o.on})});
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let last=performance.now();
+const loop=now=>{const dt=Math.min(.05,(now-last)/1000);last=now;st.forEach(o=>{if(o.on){o.t+=dt*.45;draw(o.s,o.t)}});requestAnimationFrame(loop)};
+if(!still)requestAnimationFrame(loop);
+
+/* ---------- angle bars ---------- */
+const bars=[['정삼각형 ×3',180],['정삼각형 ×4',240],['정삼각형 ×5',300],['정삼각형 ×6',360],['정사각형 ×3',270],['정사각형 ×4',360],['정오각형 ×3',324],['정육각형 ×3',360]];
+document.getElementById('bars').innerHTML=bars.map(([n,a])=>`<div class="${a>=360?'no':''}"><span>${n}</span><i style="width:${a/360*100}%"></i><span>${a}°${a>=360?' ✗':''}</span></div>`).join('');
+
+/* ---------- rotation figures ---------- */
+const AX='<line class="ax" x1="40" y1="12" x2="40" y2="128"/>';
+const AR='<path d="M88 70 h18 m-6 -5 l6 5 l-6 5" stroke="var(--sub)" stroke-width="2" fill="none"/>';
+const ell=(cx,cy,rx,ry)=>`<path class="s1" d="M${cx-rx} ${cy} A${rx} ${ry} 0 0 0 ${cx+rx} ${cy}"/><path class="s2" d="M${cx-rx} ${cy} A${rx} ${ry} 0 0 1 ${cx+rx} ${cy}"/>`;
+const rots=[
+  ['원기둥','직사각형',`<rect class="fb" x="40" y="28" width="34" height="84"/>`,`<path class="fb" d="M128 28 V112 A34 8 0 0 0 196 112 V28"/><ellipse class="fb" cx="162" cy="28" rx="34" ry="8"/>${ell(162,112,34,8)}`],
+  ['원뿔','직각삼각형',`<path class="fb" d="M40 24 L40 112 L74 112 Z"/>`,`<path class="fb" d="M162 24 L128 112 A34 8 0 0 0 196 112 Z"/>${ell(162,112,34,8)}`],
+  ['원뿔대','사다리꼴',`<path class="fb" d="M40 30 L58 30 L76 112 L40 112 Z"/>`,`<path class="fb" d="M144 30 L126 112 A36 8 0 0 0 198 112 L180 30 Z"/><ellipse class="fb" cx="162" cy="30" rx="18" ry="5"/>${ell(162,112,36,8)}`],
+  ['구','반원',`<path class="fb" d="M40 28 A42 42 0 0 1 40 112 Z"/>`,`<circle class="fb" cx="162" cy="70" r="42"/>${ell(162,70,42,11)}`]
+];
+document.getElementById('rots').innerHTML=rots.map(([n,s,a,b])=>`<div class="card"><svg viewBox="0 0 220 140" aria-label="${s}을 돌리면 ${n}">${a}${AX}${AR}${b}</svg><b>${n}</b><small>${s} 회전</small></div>`).join('');
+
+/* ---------- cross sections ---------- */
+const C='<circle class="fb" cx="28" cy="20" r="15"/>';
+const sh={rect:'<rect class="fb" x="12" y="4" width="32" height="32"/>',tri:'<path class="fb" d="M28 3 L46 37 L10 37 Z"/>',trap:'<path class="fb" d="M19 5 L37 5 L48 36 L8 36 Z"/>'};
+const cut=[['원기둥',C,sh.rect,'직사각형'],['원뿔',C,sh.tri,'이등변삼각형'],['원뿔대',C,sh.trap,'사다리꼴'],['구',C,C,'원']];
+document.getElementById('cut').innerHTML='<div></div><div class="h">축에 수직</div><div class="h">축을 포함</div>'+cut.map(([n,a,b,t])=>`<div>${n}</div><div><svg viewBox="0 0 56 40">${a}</svg>원</div><div><svg viewBox="0 0 56 40">${b}</svg>${t}</div>`).join('');
+
+/* ---------- frequency table + histogram ---------- */
+const cls=[40,60,80,100,120,140],fq=[2,5,9,6,3],tot=fq.reduce((a,b)=>a+b,0);
+document.getElementById('ftab').innerHTML=fq.map((f,i)=>`<tr><td>${cls[i]} 이상 ~ ${cls[i+1]} 미만</td><td>${f}</td><td>${(f/tot).toFixed(2)}</td></tr>`).join('')+`<tr><th>합계</th><th>${tot}</th><th>1</th></tr>`;
+const hs=document.getElementById('hist');
+const X0=44,X1=388,Y0=222,Y1=14,ymax=10;
+const xs=v=>X0+(v-20)/(160-20)*(X1-X0),ys=v=>Y0-v/ymax*(Y0-Y1);
+let g='';
+for(let y=0;y<=ymax;y+=2)g+=`<line x1="${X0}" x2="${X1}" y1="${ys(y)}" y2="${ys(y)}" stroke="var(--line)"/><text x="${X0-8}" y="${ys(y)+4}" font-size="13" text-anchor="end">${y}</text>`;
+fq.forEach((f,i)=>{g+=`<rect class="fb" x="${xs(cls[i])}" y="${ys(f)}" width="${xs(cls[i+1])-xs(cls[i])}" height="${Y0-ys(f)}"/>`});
+const pts=[[30,0],...fq.map((f,i)=>[cls[i]+10,f]),[150,0]];
+g+=`<polyline points="${pts.map(([x,y])=>xs(x)+','+ys(y)).join(' ')}" fill="none" stroke="var(--red)" stroke-width="2.5" stroke-linejoin="round"/>`;
+g+=pts.map(([x,y])=>`<circle cx="${xs(x)}" cy="${ys(y)}" r="4" fill="var(--red)"/>`).join('');
+g+=`<line x1="${X0}" x2="${X1}" y1="${Y0}" y2="${Y0}" stroke="var(--ink)" stroke-width="1.5"/>`;
+[20,40,60,80,100,120,140,160].forEach(v=>{g+=`<text x="${xs(v)}" y="${Y0+18}" font-size="13" text-anchor="middle">${v}</text>`});
+g+=`<text x="${X0-8}" y="${Y1-2}" font-size="12" text-anchor="end">(명)</text><text x="${X1}" y="${Y0+34}" font-size="12" text-anchor="end">(회)</text>`;
+hs.setAttribute('viewBox','0 -4 400 266');
+hs.innerHTML=g;
+}
+</script>
+</body>
+</html>
